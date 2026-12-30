@@ -1,26 +1,57 @@
+---
+description: What can go wrong for lenders, collateral providers and borrowers
+---
+
 # Risks
 
-Below are the main risks associated with Cap's current design.
+[PLACEHOLDER: legal review of this page]
 
-**Smart Contract Risk:**
+You can lose money on Cap. This page lists the main ways, grouped by role. The last section applies to everyone.
 
-* Cap operates without reliance on third-party custodians, regulatory frameworks, or manual oversight. cUSD holder protections are enforced exclusively by code-based adherence to Cap’s protocol rules. While Cap’s smart contracts have been rigorously audits, users should be aware of  risks associated with potential code vulnerabilities.
+## Lenders
 
-**Counterparty Risk:**
+**Credit loss.** Collateral can fall in value faster than it can be liquidated. If it no longer covers a facility's debt, Cap can record the shortfall as bad debt. cUSD then redeems below par, and larger redemptions get a lower average price. stcUSD holds cUSD, so it carries the same loss.
 
-* **Shared Security Models**: Cap is built on Shared Security Marketplaces like EigenLayer. As such, it is exposed to their platform risk.
-* **Reserve collateral**: If the reserve assets may depeg, users are exposed to these changes of price. Underlying reserve assets may also be frozen, seized or forfeited for illegal or sanctioned use.
-* **Delegation collateral**: If the delegation assets are volatile (i.e. levered via looping), this increases the chance of liquidations as collateral value may fluctuate. Cap restricts the type of collateral to mitigate this risk.
-* **Bridge and Oracle Risk**: If users wish to interact with cUSD from any chain, they will be exposed to the risk of third-party bridges that transfer cUSD from Ethereum and oracles that price cUSD.
-* **Idle Asset Risk**: Idle assets may be deposited into integrated protocols such as Aave and Morpho until they are borrowed. As such, Cap is exposed to these protocol risks.
+**Waiting for USDC.** Redemptions are paid from USDC held in the reserve. When loans back most of the cUSD supply, or Cap has invested part of the reserve, you may have to queue. There is no maximum wait. A queued request cannot be cancelled, stops earning, and can still lose value before you claim it.
 
-**cUSD Depeg Risk:**&#x20;
+**Reserve loss.** Cap can invest idle USDC in an external vault. That vault or its strategies can lose money. No collateral sits in front of this loss, so it falls directly on cUSD and stcUSD holders.
 
-* A force majeure event may create a mismatch between cUSD and the reserve assets. However, the highly liquid and regulated nature of the reserve assets render this unlikely.
+**USDC.** cUSD mints one for one with USDC even if USDC trades below a dollar. USDC can also be frozen by its issuer.
 
-**Protocol Risk:**
+**Timing.** A loss may be visible before Cap records it. Holders who redeem in that window leave more of the loss to everyone else.
 
-* **Redemption Risk:** Redemptions are guaranteed at all times for cUSD holders. However, redemptions may be delayed if the reserve assets are fully utilized. Dynamic interest rates prevent full utilization, always ensuring liquidity to be withdrawn atomically.&#x20;
-* **Liquidation Risk:** Malicious or undercollateralized Borrowers put Underwriters in liquidation risk. However, Underwriters can preemptively mitigate these risks, due to the fact that Borrowers in Cap are whitelisted regulated financial institutions.
-  * **Guarantor Agreements**: Underwriters are able to sign off-chain Guarantor Agreements (GAs) with their counterparties. These agreements can specify recourse provision, loan terms, and strategy constraints. Hence, the chance of an actual liquidation event is equivalent to these regulated entities filing for bankruptcy.
-  * **Quantifying risk**: It is possible to model the risk premium via credit spread. Particularly, the [return per unit of risk](https://docs.google.com/spreadsheets/d/1D04AYjvRBMCg09kSLpL8yN94tSrCpVhD8lBBT9037R4/edit?gid=0#gid=0) can be measured based on the institution's credit ratings, credit spread and default rates.&#x20;
+**Other chains.** cUSD and stcUSD held outside Ethereum also depend on the bridge that moved them there.
+
+## Collateral providers
+
+**First loss.** You can lose your whole deposit. Junior tranches lose theirs before senior tranches are touched.
+
+**Lockup.** Collateral that backs debt cannot leave until enough debt is repaid or other collateral replaces it. New borrowing can lock junior collateral again, even when its withdrawal is already queued and was claimable a moment earlier.
+
+**Collateral above the capital cap.** The capital cap limits how much credit a tranche supports. It does not limit deposits. Collateral above the cap adds no credit and can still be liquidated.
+
+**Vault pricing.** A vault's recorded value can be out of date after a loss. Whoever withdraws first may leave at the older, higher value.
+
+**Shared vault losses.** A vault depositor is exposed to every tranche the curator and allocator choose.
+
+## Borrowers
+
+**Premium paid upfront.** A fixed-term loan is charged for its full term when it opens. Repaying early does not return any of it.
+
+**Changing rates.** On a floating facility, the liquidity rate moves with utilization. The facility owner can also change the underwriting rate, and the new rate applies to existing debt.
+
+**Shared authority.** All borrowing addresses on a facility share one credit limit. On a fixed-term facility, any of them can extend or add to any loan.
+
+**Liquidation without notice.** A facility can be liquidated as soon as its health falls below 1. There is no grace period.
+
+## Everyone
+
+**Prices.** A wrong price can trigger wrongful liquidations or allow too much borrowing. If no valid price is available, borrowing, liquidation and some withdrawals stop.
+
+**People acting on time.** Liquidators and Cap's operators have to act promptly. The contracts do not guarantee a response time.
+
+**Pausing.** Cap can pause cUSD in an emergency. Minting, redeeming, borrowing, repaying and liquidating all stop. Transfers continue, and so does interest on floating loans. The pause has no automatic end.
+
+**Privileged roles and upgrades.** Cap's roles set rates, risk limits and price sources, and its admin role can upgrade the contracts. [PLACEHOLDER: which multisig or timelock holds each role, and the delay on changes]
+
+**Smart contracts.** Bugs can cause losses. Audits reduce that risk and cannot remove it. Published reports are on the [Audits](../resources/audits.md) page. [PLACEHOLDER: links to the Sherlock, yAudit and ChainSecurity reports for v2]

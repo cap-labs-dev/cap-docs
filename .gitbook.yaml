@@ -1,0 +1,13 @@
+root: ./
+
+structure:
+  readme: README.md
+  summary: SUMMARY.md
+
+redirects:
+  overview/why-cap: README.md
+  overview/protocol-overview: overview/lending-on-cap.md
+  overview/protocol-overview/stcusd-mechanics: overview/lending-on-cap.md
+  overview/protocol-overview/shared-security-networks: overview/whats-new-in-v2.md
+  # Repoint to concepts/tranches.md once that page exists
+  overview/protocol-overview/financial-guarantees: overview/lending-on-cap.md

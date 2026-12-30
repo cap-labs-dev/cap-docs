@@ -3,13 +3,10 @@
 ## Overview
 
 * [Introduction](README.md)
-* [Why Cap?](overview/why-cap.md)
-* [Protocol Overview](overview/protocol-overview/README.md)
-  * [Lending Mechanics](overview/protocol-overview/stcusd-mechanics.md)
-  * [Underwriting Mechanics](overview/protocol-overview/shared-security-networks.md)
-  * [Financial Guarantees](overview/protocol-overview/financial-guarantees.md)
+* [Lending on Cap](overview/lending-on-cap.md)
+* [What's new in v2](overview/whats-new-in-v2.md)
 * [Risks](overview/risks.md)
-* [FAQs](overview/faqs.md)
+* [FAQ](overview/faqs.md)
 * [Tokenomics](overview/tokenomics.md)
 
 ## Guides

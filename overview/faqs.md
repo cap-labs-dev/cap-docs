@@ -1,46 +1,103 @@
-# FAQs
+---
+description: Short answers for lenders, collateral providers and borrowers
+---
 
-## Borrower Control and Restrictions
+# FAQ
 
-**Q: Do Borrowers have full control over collateral once disbursed?**
+## Lenders
 
-No. The Borrower set will be comprised of regulated financial institutions that enter into legal agreements with Underwriters to restrict permissible strategies.&#x20;
+### What is the difference between cUSD and stcUSD?
 
-**Q. How does the protocol ensure there are no risky strategies?**
+cUSD is the dollar token. stcUSD is staked cUSD, and its value in cUSD rises as premium vests. Most lenders hold stcUSD because it earns without any further steps.
 
-Underwriters bear direct risk for their delegation choices. By underwriting specific Borrowers, Underwriters incentivize due diligence on strategy viability.
+### Does cUSD earn by itself?
 
-**Q: Are there caps on collateral lent to Borrowers?**
+No. A cUSD holder must call `optIn()` and then claim premium separately.
 
-Yes. Delegation limits and nominal exposure thresholds prevent concentration risk.
+### Can I always turn cUSD into USDC?
 
-## Loan Security
+You can redeem up to the USDC available in the reserve, after the queue's share is set aside. The rest goes into the queue. Redemption is at par unless Cap has recorded bad debt, and it stops completely while cUSD is paused.
 
-**Q: Does the protocol impose minimum overcollateralization requirements on Underwriters?**&#x20;
+**Example.** The reserve holds 50,000 USDC and the queue is owed 44,000. If you hold 10,000 cUSD, you can redeem 6,000 now and queue 4,000.
 
-Yes, the protocol checks the collateralization ratio before the Borrower can borrow. The overcollateralization ratio is different for every collateral asset and is set conservatively to prevent any unexpected liquidations.
+### How long does the queue take?
 
-**Q: Which assets are accepted as Underwriter collateral?**
+There is no fixed time. It moves when USDC reaches the reserve, either from new deposits or because Cap recalls USDC it had invested. Requests are paid oldest first.
 
-Only blue-chip cryptocurrencies: ETH, wBTC, Liquid Staking Tokens (LSTs), and stablecoins.
+### Can I cancel a queued request?
 
-**Q: What happens if Underwriters withdraw their delegation mid-loan?**&#x20;
+No. You can transfer it to another address.
 
-Underwriters and Borrowers should have a prior agreement when Underwriters intend to remove delegation for position unwinding. Unilateral withdrawals will trigger liquidation. Note that there is a built-in buffer period in Shared Security Networks to mitigate an accidental withdrawal.
+### Is there a queue for stcUSD?
 
-## Shared Security Network
+No. Unstaking returns cUSD in the same transaction. The queue is on cUSD.
 
-**Q. How is Liquidation and Redistribution used in Cap?**
+### Are there fees to mint or redeem?
 
-Malicious or undercollateralized Borrowers are autonomously liquidated, where Underwriter delegations are redistributed back to the Lenders.
+No. One USDC mints one cUSD, and one cUSD redeems for one USDC when there is no bad debt. You pay gas.
 
-**Q. How does Cap differ from other restaking protocols?**
+### I held cUSD or stcUSD before v2. What do I do?
 
-Cap replaces passive Proof-of-Stake rewards with productivity-based incentives:
+Nothing. Both tokens keep their addresses and balances.
 
-* Underwriters earn premiums tied to Borrower performance.
-* Borrowers retain surplus yield, fostering competitive strategy innovation.
+## Collateral providers
 
-Cap takes an innovative approach of rewarding Underwriters on a Borrower basis, where counterparty risk is established one-to-one with the Borrower they are underwriting. This architecture allows Borrowers to take more agency and be rewarded for their productivity.&#x20;
+### Can I lose my deposit?
 
-For details, please check out our [Productivity Based Incentives](https://mirror.xyz/0x83c21bb4Bf0EC116f5a1945AaeF847Fe3b321B32/Xg7gCAqgmcxgXhuwaWXVJDSCEIMn3_dewNWAie2Tn_k) article.
+Yes, all of it. Your collateral is what repays lenders if a borrower does not.
+
+### Why am I not earning premium?
+
+Check two things. You must have called `optIn()` on the tranche or vault, and the facility must have debt. Vault depositors also wait longer, because premium vests once in the tranche and again in the vault.
+
+### Should I choose a tranche or a vault?
+
+A tranche backs one facility that you pick, with no curator fee. A vault spreads your collateral across tranches picked by a curator, who can take a fee. See [Ways to provide collateral](lending-on-cap.md#ways-to-provide-collateral).
+
+### When can I withdraw?
+
+From a tranche, you can withdraw collateral that is not locked by debt. From a vault, only its idle collateral is available instantly. In both cases, requests already in the queue come first. Anything else is queued, and queued shares can still take losses.
+
+### Which assets are accepted?
+
+Cap approves each asset by setting its price source and risk limits. cUSD cannot be used as collateral. Tokens that rebase, charge transfer fees or use transfer hooks are not supported. [PLACEHOLDER: collateral assets at launch]
+
+## Borrowers
+
+### How do I get a loan?
+
+A facility owner opens a facility and admits your address. It also needs deposited collateral and a capital cap from Cap before you can draw. [PLACEHOLDER: how a new borrower applies]
+
+### What do I receive, and what do I repay?
+
+Both are cUSD. Redeem it for USDC after borrowing, and mint cUSD with USDC before repaying. `repay` burns cUSD from the caller and needs no token approval.
+
+### Can I repay early?
+
+Yes, at any time. A fixed-term loan does not refund premium for the unused days.
+
+### What happens if a fixed-term loan runs past its due date?
+
+You can still repay or extend it. No interest is added automatically. Once the grace period ends, Cap can roll the loan into a new term and charge for the overdue time. The grace period is set when the facility opens and is at most 7 days.
+
+### Who are the borrowers?
+
+Each facility owner decides which addresses can borrow, and borrowing can never be open to the public. [PLACEHOLDER: whether v2 borrowers are regulated institutions with legal agreements, as the v1 docs stated]
+
+## Protocol
+
+### Who can liquidate?
+
+Only liquidators approved by Cap. They can act as soon as a facility's health falls below 1. If Cap has marked part of the debt as defaulted, that part can be liquidated at any health level.
+
+### Does a problem in one facility affect the others?
+
+Its losses do not touch collateral in other facilities. If that collateral is not enough, the remaining loss reaches all cUSD and stcUSD holders. A vault that funds several facilities also passes each one's losses to its depositors.
+
+### Does Cap still use Symbiotic or EigenLayer?
+
+No. v2 collateral is held in Cap's own contracts. See [What's new in v2](whats-new-in-v2.md).
+
+### Has Cap been audited?
+
+Published reports and the bug bounty are on the [Audits](../resources/audits.md) page.

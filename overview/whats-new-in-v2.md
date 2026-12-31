@@ -1,5 +1,5 @@
 ---
-description: What changed from v1, and who needs to act
+description: What changed from v1, and who needs to act.
 ---
 
 # What's new in v2
@@ -13,7 +13,7 @@ Cap v2 holds collateral in its own contracts, adds fixed-term loans, and pays bo
 | Hold cUSD or stcUSD | No action needed |
 | Borrow on v1 | Repay your v1 loan. New loans come from a v2 facility |
 | Provide collateral on v1 | Withdraw it from Symbiotic or EigenLayer. To keep earning, deposit into a v2 tranche or vault |
-| Integrate cUSD | Update your code. The reserve, mint and redeem functions have changed |
+| Integrate cUSD | Update your code. The reserve, mint and redeem functions have changed. See the [changelog](../resources/changelog.md) |
 
 The upgrade cannot run while any v1 loan is open. Symbiotic withdrawals take 8 to 14 days, so start early.
 
@@ -39,11 +39,15 @@ The upgrade cannot run while any v1 loan is open. Symbiotic withdrawals take 8 t
 
 Some v1 words are gone or mean something else. This table gives the closest v2 term.
 
-| v1 | v2 |
+| v1 term | v2 term |
 | --- | --- |
 | Underwriter, delegator | Collateral provider |
 | Delegation | A deposit into a tranche or vault |
 | Hurdle rate | Liquidity rate |
 | Vault (the contract that held the reserve) | cUSD contract. In v2, a vault pools collateral |
 
-In the v2 contracts, `Underwriter` is the name of the vault contract. It does not refer to a person or a role.
+In the v2 contracts, `Underwriter` is the name of the vault contract. It does not refer to a person or a role. The [technical glossary](../developers/glossary.md) maps every product name to its contract name.
+
+## Next step
+
+Borrowers can read [Facilities](../concepts/facilities.md). Collateral providers can read [Tranches](../concepts/tranches.md) and [Vaults](../concepts/vaults.md).

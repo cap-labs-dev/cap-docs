@@ -1,5 +1,5 @@
 ---
-description: Short answers for lenders, collateral providers and borrowers
+description: Short answers for lenders, collateral providers and borrowers.
 ---
 
 # FAQ
@@ -16,7 +16,7 @@ No. A cUSD holder must call `optIn()` and then claim premium separately.
 
 ### Can I always turn cUSD into USDC?
 
-You can redeem up to the USDC available in the reserve, after the queue's share is set aside. The rest goes into the queue. Redemption is at par unless Cap has recorded bad debt, and it stops completely while cUSD is paused.
+You can redeem up to the USDC available in the reserve, after the queue's share is set aside. The rest goes into the queue. Redemption is at par unless Cap has recorded bad debt. It stops completely while cUSD is paused.
 
 **Example.** The reserve holds 50,000 USDC and the queue is owed 44,000. If you hold 10,000 cUSD, you can redeem 6,000 now and queue 4,000.
 
@@ -48,7 +48,7 @@ Yes, all of it. Your collateral is what repays lenders if a borrower does not.
 
 ### Why am I not earning premium?
 
-Check two things. You must have called `optIn()` on the tranche or vault, and the facility must have debt. Vault depositors also wait longer, because premium vests once in the tranche and again in the vault.
+Check two things. You must have called [`optIn()`](../developers/guides/opt-in.md) on the tranche or vault, and the facility must have debt. Vault depositors also wait longer, because premium vests once in the tranche and again in the vault.
 
 ### Should I choose a tranche or a vault?
 
@@ -56,7 +56,7 @@ A tranche backs one facility that you pick, with no curator fee. A vault spreads
 
 ### When can I withdraw?
 
-From a tranche, you can withdraw collateral that is not locked by debt. From a vault, only its idle collateral is available instantly. In both cases, requests already in the queue come first. Anything else is queued, and queued shares can still take losses.
+From a tranche, you can withdraw collateral that is [not locked by debt](../concepts/withdrawals.md#locked-collateral). From a vault, only its idle collateral is available instantly. In both cases, requests already in the queue come first. Anything else is queued, and queued shares can still take losses.
 
 ### Which assets are accepted?
 
@@ -70,7 +70,7 @@ A facility owner opens a facility and admits your address. It also needs deposit
 
 ### What do I receive, and what do I repay?
 
-Both are cUSD. Redeem it for USDC after borrowing, and mint cUSD with USDC before repaying. `repay` burns cUSD from the caller and needs no token approval.
+Both are cUSD. Redeem it for USDC after borrowing, and mint cUSD with USDC before repaying. `repay` burns cUSD from the caller and needs no token approval. See [How to repay a loan](../developers/guides/repay.md).
 
 ### Can I repay early?
 
@@ -100,4 +100,4 @@ No. v2 collateral is held in Cap's own contracts. See [What's new in v2](whats-n
 
 ### Has Cap been audited?
 
-Published reports and the bug bounty are on the [Audits](../resources/audits.md) page.
+Published reports are on the [Audits](../resources/audits.md) page. To report a bug, see [Security](../resources/security.md).

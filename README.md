@@ -1,36 +1,49 @@
 ---
-description: A credit protocol for dollars
+description: Cap is a credit protocol for dollars.
 ---
 
-# Introduction
+# What is Cap?
 
-Cap is a credit protocol for dollars. Lenders supply USDC. Borrowers draw loans against collateral that other parties post on their behalf, and the premium they pay is shared between lenders and collateral providers.
+Cap is a credit protocol for dollars. Lenders supply USDC. Borrowers draw loans against collateral that other people post for them. The premium borrowers pay goes to both groups.
 
 ## Find your role
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><strong>Lender</strong></td><td>Deposit USDC, hold cUSD or stcUSD, and earn from the premium borrowers pay.</td><td><a href="overview/lending-on-cap.md">lending-on-cap.md</a></td></tr><tr><td><strong>Collateral provider</strong></td><td>Back loans with assets such as WETH. You earn premium and take losses first.</td><td><a href="overview/lending-on-cap.md#ways-to-provide-collateral">lending-on-cap.md</a></td></tr><tr><td><strong>Borrower</strong></td><td>Draw cUSD from a facility and redeem it for USDC.</td><td></td></tr><tr><td><strong>Facility owner</strong></td><td>Open a facility, set its terms, and choose who can borrow and who can provide collateral.</td><td></td></tr><tr><td><strong>Curator</strong></td><td>Run a vault that spreads collateral across facilities, with an optional fee.</td><td></td></tr><tr><td><strong>Developer</strong></td><td>Integrate cUSD, stcUSD, facilities and vaults.</td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><strong>Lender</strong></td><td>Hold cUSD or stcUSD and earn from the premium borrowers pay.</td><td><a href="overview/lending-on-cap.md">lending-on-cap.md</a></td></tr><tr><td><strong>Collateral provider</strong></td><td>Back loans with assets such as WETH. You earn premium and take losses first.</td><td><a href="concepts/tranches.md">tranches.md</a></td></tr><tr><td><strong>Borrower</strong></td><td>Draw cUSD from a facility and redeem it for USDC.</td><td><a href="concepts/loans.md">loans.md</a></td></tr><tr><td><strong>Facility owner</strong></td><td>Open a credit line, set its terms, and choose who can use it.</td><td><a href="concepts/facilities.md">facilities.md</a></td></tr><tr><td><strong>Curator</strong></td><td>Run a vault that spreads collateral across facilities.</td><td><a href="concepts/vaults.md">vaults.md</a></td></tr><tr><td><strong>Developer</strong></td><td>Call the contracts with cast, TypeScript or Solidity.</td><td><a href="developers/guides/README.md">README.md</a></td></tr></tbody></table>
 
-## How a loan works
+## The problem Cap solves
 
-1. A facility owner opens a facility and admits a borrower. A facility is a credit line with its own collateral and terms.
-2. Collateral providers fund the facility's tranches, either directly or through a vault.
-3. The borrower draws cUSD against that collateral. It can redeem the cUSD for USDC.
-4. The borrower is charged premium in cUSD. One part goes to lenders and the other to collateral providers.
-5. If the facility's health falls below 1, an approved liquidator can repay debt and take collateral. The most junior tranche pays first.
+Most onchain loans require the borrower to lock up more than they borrow. On Cap, a borrower can draw dollars without posting its own collateral. Collateral providers post it instead. They judge the borrower, earn a premium for the risk, and lose first if the loan fails.
 
-## Who does what
+That separates two jobs. Lenders supply dollars without assessing each borrower. Collateral providers assess borrowers without supplying dollars.
 
-| Role | What they do | What they get |
-| --- | --- | --- |
-| Lender | Holds cUSD or stcUSD | The liquidity premium |
-| Collateral provider | Deposits into a tranche or vault and takes losses first | The underwriting premium |
-| Borrower | Draws cUSD from a facility | Credit without having to post its own collateral |
-| Facility owner | Opens a facility and sets its terms | Control over who borrows and who provides collateral |
-| Curator | Chooses which tranches a vault can use | An optional fee, up to 50% of the premium the vault collects |
-| Allocator | Moves a vault's collateral between those tranches | No fee in the contracts |
+## How it works
 
-Cap approves the addresses that can create facilities and vaults, and the liquidators. It also sets the liquidity rate, collateral risk limits and price sources.
+```mermaid
+flowchart LR
+    L[Lender] -->|USDC| C[cUSD]
+    P[Collateral provider] -->|WETH| T[Tranche]
+    T -->|backs| F[Facility]
+    F -->|cUSD loan| B[Borrower]
+    B -->|premium| F
+    F -->|liquidity premium| L
+    F -->|underwriting premium| P
+```
 
-## Before you start
+A facility owner opens a facility and admits a borrower. Collateral providers fund its tranches, and the borrower draws cUSD against that collateral. The borrower can redeem the cUSD for USDC.
 
-Read [Risks](overview/risks.md) before depositing. If you used Cap before v2, [What's new in v2](overview/whats-new-in-v2.md) explains what changed and who needs to act.
+If the facility's health falls below 1, an approved liquidator can repay debt and take collateral. The most junior tranche pays first.
+
+## Key terms
+
+| Term | Meaning |
+| --- | --- |
+| [cUSD](concepts/cusd.md) | Cap's dollar token. 1 USDC mints 1 cUSD |
+| [stcUSD](concepts/stcusd.md) | Staked cUSD. Its value in cUSD rises as premium vests |
+| [Facility](concepts/facilities.md) | A credit line with its own collateral, borrowers and terms |
+| [Tranche](concepts/tranches.md) | One layer of a facility's collateral. Junior layers lose first |
+| [Vault](concepts/vaults.md) | A pool of collateral that a curator spreads across tranches |
+| [Premium](concepts/rates-and-premiums.md) | What borrowers pay, in cUSD |
+
+## Next step
+
+To earn on Cap, read [Lending on Cap](overview/lending-on-cap.md). Read [Risks](overview/risks.md) before you deposit. If you used Cap before v2, see [What's new in v2](overview/whats-new-in-v2.md).

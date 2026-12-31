@@ -1,0 +1,50 @@
+root: ./
+
+structure:
+  readme: README.md
+  summary: SUMMARY.md
+
+# Old v1 URLs, and where each topic lives now
+redirects:
+  overview/why-cap: README.md
+  overview/protocol-overview: overview/lending-on-cap.md
+  overview/protocol-overview/stcusd-mechanics: overview/lending-on-cap.md
+  overview/protocol-overview/shared-security-networks: overview/whats-new-in-v2.md
+  overview/protocol-overview/financial-guarantees: concepts/tranches.md
+
+  guides/borrower-onboarding: developers/guides/borrow.md
+  guides/borrower-onboarding/symbiotic: developers/guides/borrow.md
+  guides/borrower-onboarding/eigenlayer: developers/guides/borrow.md
+  guides/underwriter-onboarding: developers/guides/provide-collateral.md
+  guides/underwriter-onboarding/symbiotic: developers/guides/provide-collateral.md
+  guides/underwriter-onboarding/eigenlayer: developers/guides/provide-collateral.md
+
+  concepts/overview: developers/architecture.md
+  concepts/vault: concepts/reserve.md
+  concepts/vault/fractional-reserves: concepts/reserve.md
+  concepts/vault/minter: concepts/cusd.md
+  concepts/lender: concepts/facilities.md
+  concepts/lender/borrow: concepts/facilities.md
+  concepts/lender/liquidation: concepts/liquidation-and-losses.md
+  concepts/lender/interest-rates: concepts/rates-and-premiums.md
+  concepts/fee-auction: concepts/rates-and-premiums.md
+  concepts/delegation: concepts/tranches.md
+  concepts/delegation/symbiotic: concepts/tranches.md
+  concepts/delegation/symbiotic/understanding-epochs: concepts/withdrawals.md
+  concepts/oracles: developers/contracts/oracle.md
+  concepts/access-controls: concepts/roles-and-access.md
+
+  developers/addresses: reference/addresses.md
+  developers/contracts/minter: developers/contracts/cusd.md
+  developers/contracts/fractional-reserve: developers/contracts/cusd.md
+  developers/contracts/lender: developers/contracts/facilities.md
+  developers/contracts/delegation: developers/contracts/tranche.md
+  developers/contracts/fee-auction: developers/contracts/shared-functions.md
+  developers/contracts/access-controls: reference/permissions.md
+  developers/contracts/tokens: developers/contracts/README.md
+
+  rewards/frontier-program: resources/rewards/frontier-program.md
+  rewards/homestead-program: resources/rewards/homestead-program.md
+  resources/dashboard: README.md
+  apis-and-sdks: developers/api.md
+  helpful-links: resources/helpful-links.md
